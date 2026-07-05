@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EDUVERSO</title>
+    <!-- Tailwind CSS para diseño fluido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #FFFEE0; /* Fondo amarillo pastel exacto */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .bg-quiz-yellow {
+            background-color: #E2B007; /* Color principal de botones y paneles */
+        }
+        
+        .text-quiz-yellow {
+            color: #E2B007;
+        }
+
+        .border-quiz-yellow {
+            borderColor: #E2B007;
+        }
+
+        .quiz-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-btn {
+            background-color: #E2B007;
+            color: white;
+            font-weight: 600;
+            border: 2px solid #FFFFFF;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.1s ease;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .quiz-btn:active {
+            transform: scale(0.97);
+            background-color: #C69A06;
+        }
+
+        /* Ocultar barra de desplazamiento manteniendo funcionalidad */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 m-0 overflow-x-hidden">
+
+    <!-- Contenedor Principal con medidas exactas de la interfaz móvil original -->
+    <div class="w-full max-w-md h-screen md:max-h-[850px] md:rounded-3xl md:shadow-2xl relative flex flex-col justify-between overflow-hidden bg-[#FFFEE0] p-5">
+        
+        <!-- ============================================== -->
+        <!-- PANTALLA 1: MENÚ PRINCIPAL                      -->
+        <!-- ============================================== -->
+        <div id="screen-menu" class="flex-1 flex flex-col justify-between py-4">
+            <!-- Header con Icono Educativo y Título -->
+            <div class="flex items-center justify-center gap-4 mt-2 px-2">
+                <!-- Logotipo interactivo SVG de Materias -->
+                <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-md">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Silueta con marco grueso negro idéntica a la original -->
+                        <path d="M 50 10 C 75 10, 85 20, 85 50 C 85 80, 75 90, 50 90 C 25 90, 15 80, 15 50 C 15 20, 25 10, 50 10 Z" 
+                              fill="#E2B007" stroke="black" stroke-width="2.5" />
+                        
+                        <clipPath id="logo-clip">
+                            <path d="M 50 10 C 75 10, 85 20, 85 50 C 85 80, 75 90, 50 90 C 25 90, 15 80, 15 50 C 15 20, 25 10, 50 10 Z" />
+                        </clipPath>
+                        
+                        <g clip-path="url(#logo-clip)">
+                            <!-- Fondo de pizarra escolar verde oscura -->
+                            <rect x="0" y="0" width="100" height="100" fill="#0A3A20" />
+                            
+                            <!-- Retícula matemática sutil de fondo -->
+                            <path d="M 0 20 L 100 20 M 0 40 L 100 40 M 0 60 L 100 60 M 0 80 L 100 80 M 20 0 L 20 100 M 40 0 L 40 100 M 60 0 L 60 100 M 80 0 L 80 100" stroke="#ffffff" stroke-width="0.1" opacity="0.15" />
+                            
+                            <!-- Dibujos con tiza blanca -->
+                            <text x="15" y="30" fill="#FFFFFF" font-size="8" font-family="serif" font-weight="bold" opacity="0.8">ABC</text>
+                            <text x="60" y="32" fill="#FFFFFF" font-size="8" font-family="serif" font-weight="bold" opacity="0.6">3x + 2x = 5x</text>
+                            <text x="18" y="76" fill="#FFFFFF" font-size="8" font-family="serif" font-weight="bold" opacity="0.7">Hello / Hola</text>
+                            <text x="60" y="74" fill="#FFFFFF" font-size="8" font-family="serif" font-weight="bold" opacity="0.7">Año 1809</text>
+                            
+                            <!-- Regla y lápiz cruzados en el centro -->
+                            <g transform="translate(50,53) scale(0.55)">
+                                <!-- Escuadra translúcida -->
+                                <polygon points="-25,15 15,15 -25,-25" fill="#FFD700" opacity="0.5" stroke="#FFA500" stroke-width="1.5"/>
+                                <polygon points="-18,10 5,10 -18,-13" fill="#0A3A20" />
+                                
+                                <!-- Lápiz escolar -->
+                                <path d="M -15,-20 L 15,10 L 10,15 L -20,-15 Z" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5" />
+                                <polygon points="10,15 15,10 20,20" fill="#FF8A80" /> <!-- Punta roja -->
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <!-- Título del Juego -->
+                <div class="text-left">
+                    <h1 class="text-3xl font-black text-quiz-yellow leading-tight font-sans tracking-wide">EDUVERSO</h1>
+                    <p class="text-xs font-bold text-yellow-700/80">Universo del Conocimiento</p>
+                </div>
+            </div>
+
+            <!-- Botonera Principal del Menú (Se ha retirado el botón de descarga) -->
+            <div class="flex flex-col gap-3 px-6 my-6">
+                <button onclick="startQuiz()" class="quiz-btn py-3.5">INICIAR</button>
+                <button onclick="showScreen('screen-themes')" class="quiz-btn py-3.5">TEMAS</button>
+                <button onclick="showScreen('screen-options')" class="quiz-btn py-3.5">OPCIONES</button>
+                <button onclick="showScreen('screen-stats')" class="quiz-btn py-3.5">ESTADÍSTICAS</button>
+                <button onclick="showScreen('screen-store')" class="quiz-btn py-3.5 flex justify-center items-center gap-2">
+                    <span>TIENDA</span>
+                    <span id="menu-coins" class="text-yellow-300 text-xs font-bold bg-yellow-950/40 px-2 py-0.5 rounded-full">🪙 100</span>
+                </button>
+            </div>
+
+            <!-- Crédito de versión -->
+            <div class="text-center text-[10px] text-yellow-700/65 font-bold tracking-wider">
+                EVALUACIÓN MULTIDISCIPLINARIA • BACHILLERATO
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PANTALLA 2: JUEGO ACTIVO (INICIAR)             -->
+        <!-- ============================================== -->
+        <div id="screen-quiz" class="hidden flex-1 flex flex-col justify-between py-2">
+            
+            <!-- Barra de progreso superior -->
+            <div class="w-full bg-yellow-900/10 h-2 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-quiz-yellow h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Tarjeta Central de la Pregunta -->
+            <div class="bg-quiz-yellow rounded-2xl p-4 text-white border-2 border-white quiz-shadow flex flex-col justify-center items-center min-h-[160px] md:min-h-[185px] my-2 relative">
+                <span id="quiz-category-label" class="absolute top-2 left-4 text-[9px] font-bold uppercase tracking-wider text-yellow-200">MATERIA</span>
+                
+                <!-- Ayuda de moneda -->
+                <button onclick="use5050()" id="btn-5050" class="absolute top-1.5 right-2 bg-yellow-600/50 hover:bg-yellow-600 active:scale-95 transition-all text-[9px] font-bold text-white px-2 py-0.5 rounded border border-yellow-300 flex items-center gap-1">
+                    <span>50:50</span> <span class="text-yellow-300">🪙25</span>
+                </button>
+                
+                <h2 id="quiz-prompt-text" class="text-[10px] md:text-xs font-medium text-yellow-100 text-center mb-1 mt-2 uppercase tracking-wide">Pregunta de evaluación:</h2>
+                
+                <!-- Texto de la pregunta totalmente limpio -->
+                <h3 id="quiz-main-target" class="text-base md:text-lg font-black text-center leading-relaxed px-2 break-words max-w-full">
+                    <!-- Cargado dinámicamente -->
+                </h3>
+            </div>
+
+            <!-- Fila de Indicadores: Tiempo, Comodín de Racha, Contador de Preguntas -->
+            <div class="grid grid-cols-3 items-center justify-items-center my-1.5">
+                <!-- Tiempo transcurrido -->
+                <div class="text-quiz-yellow text-lg font-bold flex items-center gap-1">
+                    <span id="quiz-timer">00:00</span>
+                </div>
+                
+                <!-- Caja de racha con el signo ? -->
+                <div class="bg-quiz-yellow text-white border-2 border-white quiz-shadow font-extrabold text-base py-1 px-3.5 rounded-md flex items-center justify-center gap-1">
+                    <span id="streak-counter">0</span>
+                    <span class="text-yellow-200">?</span>
+                </div>
+                
+                <!-- Contador de preguntas -->
+                <div class="text-quiz-yellow text-lg font-bold">
+                    <span id="quiz-question-counter">1/15</span>
+                </div>
+            </div>
+
+            <!-- Panel de Respuestas Dinámicas -->
+            <div id="quiz-options-container" class="grid grid-cols-2 gap-2.5 my-2">
+                <!-- Los botones se generan dinámicamente -->
+            </div>
+
+            <!-- Botón de Salida rápida -->
+            <button onclick="quitQuiz()" class="text-yellow-700/60 hover:text-red-600 text-center font-bold text-xs tracking-wide transition-colors py-0.5">
+                SALIR DEL JUEGO
+            </button>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PANTALLA 3: SELECCIÓN DE TEMAS                 -->
+        <!-- ============================================== -->
+        <div id="screen-themes" class="hidden flex-1 flex flex-col justify-between py-2">
+            <!-- Botón Atrás Superior -->
+            <div class="flex items-center">
+                <button onclick="showScreen('screen-menu')" class="text-quiz-yellow text-2xl font-black p-1 hover:scale-110 transition-transform">
+                    ◀
+                </button>
+            </div>
+
+            <div class="text-center px-4">
+                <h2 class="text-lg font-bold text-quiz-yellow mb-2">Selecciona los temas para iniciar</h2>
+            </div>
+
+            <!-- Botones globales "Elegir todo" / "Quitar todo" -->
+            <div class="grid grid-cols-2 gap-3 px-2 mb-2.5">
+                <button onclick="toggleAllThemes(true)" class="bg-quiz-yellow text-white py-1.5 px-3 rounded-xl font-bold border-2 border-white quiz-shadow hover:bg-yellow-600 active:scale-95 transition-all text-xs">
+                    Elegir todo
+                </button>
+                <button onclick="toggleAllThemes(false)" class="bg-quiz-yellow text-white py-1.5 px-3 rounded-xl font-bold border-2 border-white quiz-shadow hover:bg-yellow-600 active:scale-95 transition-all text-xs">
+                    Quitar todo
+                </button>
+            </div>
+
+            <!-- Listado de Temas con Scroll Interno Controlado -->
+            <div class="flex-1 overflow-y-auto px-1 py-1 space-y-1.5 max-h-[250px]" id="themes-list-container">
+                <!-- Se poblará dinámicamente en base a 3 páginas -->
+            </div>
+
+            <!-- Navegación de páginas (1/3) -->
+            <div class="flex justify-center items-center gap-8 my-2 text-quiz-yellow font-extrabold text-lg">
+                <button onclick="changeThemesPage(-1)" class="p-1 hover:scale-110 transition-transform">◀</button>
+                <span id="themes-page-indicator">1/3</span>
+                <button onclick="changeThemesPage(1)" class="p-1 hover:scale-110 transition-transform">▶</button>
+            </div>
+
+            <!-- Botón Aceptar -->
+            <div class="px-2 mt-1">
+                <button onclick="showScreen('screen-menu')" class="w-full quiz-btn py-3 text-lg">
+                    ACEPTAR
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PANTALLA 4: OPCIONES                           -->
+        <!-- ============================================== -->
+        <div id="screen-options" class="hidden flex-1 flex flex-col justify-between py-2">
+            <!-- Selector de Idioma -->
+            <div class="flex justify-between items-center px-2 mt-2">
+                <span class="text-lg font-bold text-quiz-yellow">Idioma:</span>
+                <button onclick="toggleLanguage()" class="bg-white border-2 border-quiz-yellow text-quiz-yellow font-extrabold px-5 py-1.5 rounded-xl text-base quiz-shadow active:scale-95 transition-transform" id="btn-lang">
+                    ES
+                </button>
+            </div>
+
+            <!-- Selector de Cantidad de Opciones -->
+            <div class="px-2 my-3">
+                <h3 class="text-center text-lg font-bold text-quiz-yellow mb-3">Selecciona la cantidad de opciones</h3>
+                <div class="grid grid-cols-2 gap-2.5" id="options-count-grid">
+                    <button onclick="setOptionsCount(2)" class="opt-count-btn border-2 border-quiz-yellow bg-white text-quiz-yellow font-black py-3 rounded-xl text-lg transition-all quiz-shadow" id="opt-btn-2">2</button>
+                    <button onclick="setOptionsCount(4)" class="opt-count-btn border-2 border-quiz-yellow bg-quiz-yellow text-white font-black py-3 rounded-xl text-lg transition-all quiz-shadow" id="opt-btn-4">4</button>
+                    <button onclick="setOptionsCount(6)" class="opt-count-btn border-2 border-quiz-yellow bg-white text-quiz-yellow font-black py-3 rounded-xl text-lg transition-all quiz-shadow" id="opt-btn-6">6</button>
+                    <button onclick="setOptionsCount(8)" class="opt-count-btn border-2 border-quiz-yellow bg-white text-quiz-yellow font-black py-3 rounded-xl text-lg transition-all quiz-shadow" id="opt-btn-8">8</button>
+                </div>
+            </div>
+
+            <!-- Selector Deslizante de Cantidad de Preguntas -->
+            <div class="px-4 my-2 text-center">
+                <h3 class="text-lg font-bold text-quiz-yellow mb-1">Mueve el cursor para elegir la cantidad de preguntas</h3>
+                <div id="questions-range-value" class="text-2xl font-black text-quiz-yellow my-2">15</div>
+                
+                <!-- Deslizador -->
+                <div class="relative w-full px-2">
+                    <input type="range" min="5" max="30" value="15" step="5" id="questions-slider" oninput="updateQuestionsRange(this.value)"
+                           class="w-full h-1.5 bg-yellow-200 rounded-lg appearance-none cursor-pointer accent-[#E2B007]">
+                </div>
+            </div>
+
+            <!-- Botón Aceptar -->
+            <div class="px-2 mt-4">
+                <button onclick="showScreen('screen-menu')" class="w-full quiz-btn py-3 text-lg">
+                    ACEPTAR
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PANTALLA 5: ESTADÍSTICAS                       -->
+        <!-- ============================================== -->
+        <div id="screen-stats" class="hidden flex-1 flex flex-col justify-between py-2">
+            
+            <!-- Contenedor de estadísticas -->
+            <div class="flex-1 overflow-y-auto px-1 space-y-2 max-h-[340px] pr-2 mb-2" id="stats-list-container">
+                <!-- Se llenará dinámicamente -->
+            </div>
+
+            <!-- Botón Regresar -->
+            <div class="px-2 mt-1">
+                <button onclick="showScreen('screen-menu')" class="w-full quiz-btn py-3 text-lg">
+                    REGRESAR
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PANTALLA ADICIONAL: TIENDA DE AYUDAS           -->
+        <!-- ============================================== -->
+        <div id="screen-store" class="hidden flex-1 flex flex-col justify-between py-2">
+            <!-- Header con Monedas -->
+            <div class="flex justify-between items-center px-2 mt-1">
+                <button onclick="showScreen('screen-menu')" class="text-quiz-yellow text-2xl font-black p-1">◀</button>
+                <div class="bg-quiz-yellow text-white px-3 py-1 rounded-full font-bold flex items-center gap-1 quiz-shadow text-sm">
+                    <span>🪙</span>
+                    <span id="store-coins-display">100</span>
+                </div>
+            </div>
+
+            <div class="text-center px-4">
+                <h2 class="text-xl font-bold text-quiz-yellow mb-1">Tienda Académica</h2>
+                <p class="text-yellow-700/80 text-[11px]">¡Consigue monedas respondiendo correctamente!</p>
+            </div>
+
+            <!-- Lista de items de la tienda -->
+            <div class="flex-1 overflow-y-auto px-2 space-y-2 my-2">
+                <div class="bg-white border-2 border-quiz-yellow rounded-xl p-2.5 flex justify-between items-center quiz-shadow">
+                    <div>
+                        <h4 class="font-bold text-sm text-yellow-900">Calculadora 50:50</h4>
+                        <p class="text-[10px] text-yellow-700">Elimina la mitad de las opciones incorrectas.</p>
+                    </div>
+                    <button onclick="buyPowerUp('5050', 100)" class="bg-quiz-yellow text-white text-[10px] font-bold py-1.5 px-2.5 rounded-lg border border-white hover:bg-yellow-600 active:scale-95 transition-all flex-shrink-0">
+                        Comprar (100 🪙)
+                    </button>
+                </div>
+
+                <div class="bg-white border-2 border-quiz-yellow rounded-xl p-2.5 flex justify-between items-center quiz-shadow">
+                    <div>
+                        <h4 class="font-bold text-sm text-yellow-900">Extensión (+15s)</h4>
+                        <p class="text-[10px] text-yellow-700">Consigue más tiempo para resolver preguntas difíciles.</p>
+                    </div>
+                    <button onclick="buyPowerUp('time', 50)" class="bg-quiz-yellow text-white text-[10px] font-bold py-1.5 px-2.5 rounded-lg border border-white hover:bg-yellow-600 active:scale-95 transition-all flex-shrink-0">
+                        Comprar (50 🪙)
+                    </button>
+                </div>
+
+                <div class="bg-white border-2 border-quiz-yellow rounded-xl p-2.5 flex justify-between items-center quiz-shadow">
+                    <div>
+                        <h4 class="font-bold text-sm text-yellow-900">Escudo de Racha</h4>
+                        <p class="text-[10px] text-yellow-700">Evita que tu racha se reinicie al fallar una pregunta.</p>
+                    </div>
+                    <button onclick="buyPowerUp('shield', 150)" class="bg-quiz-yellow text-white text-[10px] font-bold py-1.5 px-2.5 rounded-lg border border-white hover:bg-yellow-600 active:scale-95 transition-all flex-shrink-0">
+                        Comprar (150 🪙)
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-2 mt-2">
+                <button onclick="showScreen('screen-menu')" class="w-full quiz-btn py-3 text-lg">
+                    VOLVER
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- MODALES DE CONTROL (FEEDBACK)                  -->
+        <!-- ============================================== -->
+        <!-- Modal de Respuesta Correcta / Incorrecta -->
+        <div id="feedback-modal" class="hidden absolute inset-0 bg-black/60 z-50 flex items-center justify-center p-6">
+            <div class="bg-white rounded-3xl p-6 w-full max-w-sm text-center border-4 border-quiz-yellow quiz-shadow">
+                <div id="feedback-icon" class="text-5xl mb-3">🎉</div>
+                <h3 id="feedback-title" class="text-xl font-black text-quiz-yellow mb-1">¡Correcto!</h3>
+                <p id="feedback-message" class="text-sm text-yellow-900/80 mb-4 font-medium break-words"></p>
+                <button onclick="closeFeedbackAndContinue()" id="feedback-next-btn" class="w-full quiz-btn py-2.5 text-base">
+                    SIGUIENTE
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de Fin de Quiz -->
+        <div id="quiz-end-modal" class="hidden absolute inset-0 bg-black/70 z-50 flex items-center justify-center p-6">
+            <div class="bg-[#FFFEE0] rounded-3xl p-5 w-full max-w-sm text-center border-4 border-quiz-yellow quiz-shadow">
+                <div class="text-5xl mb-2">🏆</div>
+                <h3 class="text-xl font-black text-quiz-yellow mb-1">¡Quiz Completado!</h3>
+                <p class="text-xs text-yellow-800 font-bold">Rendimiento Académico en EDUVERSO</p>
+                
+                <div class="bg-white/80 border-2 border-quiz-yellow rounded-xl p-3.5 my-3 space-y-1.5 text-sm">
+                    <div class="flex justify-between font-bold text-yellow-900">
+                        <span>Total de Problemas:</span>
+                        <span id="end-total-q">15</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-green-600">
+                        <span>Correctas:</span>
+                        <span id="end-correct-q">12</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-red-500">
+                        <span>Incorrectas:</span>
+                        <span id="end-incorrect-q">3</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-quiz-yellow text-base border-t pt-1.5 border-yellow-200">
+                        <span>Porcentaje:</span>
+                        <span id="end-percentage-q">80.00 %</span>
+                    </div>
+                </div>
+
+                <div class="text-yellow-800 text-xs font-semibold mb-4 flex justify-center items-center gap-1">
+                    <span>Monedas ganadas:</span>
+                    <span class="text-base text-yellow-600 font-black" id="end-coins-reward">+0 🪙</span>
+                </div>
+
+                <button onclick="finishQuizSession()" class="w-full quiz-btn py-2.5 text-base">
+                    VOLVER AL MENÚ
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PIE DE PÁGINA (CRÉDITOS ACADÉMICOS DE ERICK)    -->
+        <!-- ============================================== -->
+        <div class="flex justify-between items-center text-[9px] text-yellow-800/70 font-bold px-1 pt-1.5 border-t border-yellow-600/10 mt-1.5 z-10 select-text">
+            <div>Creado por Erick Mora</div>
+            <div class="text-right">Estudiante de la U.E. Sebastián Muñoz</div>
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- BASE DE DATOS MULTIDISCIPLINARIA               -->
+    <!-- ============================================== -->
+    <script>
+        // Banco de preguntas 100% en español sin caracteres de LaTeX ni símbolos extraños
+        const ECUADOR_DATABASE = {
+            "Inglés (Vocabulario)": [
+                { q: "Cómo se traduce la palabra 'Biblioteca' al inglés?", a: "Library", options: ["Library", "Bookstore", "Office", "School"] },
+                { q: "Cuál es la traducción correcta de 'Manzana'?", a: "Apple", options: ["Apple", "Orange", "Grape", "Pineapple"] },
+                { q: "Cómo se dice 'Ventana' en inglés?", a: "Window", options: ["Window", "Door", "Wall", "Ceiling"] },
+                { q: "La traducción de 'Gato' al inglés es:", a: "Cat", options: ["Cat", "Dog", "Rabbit", "Mouse"] }
+            ],
+            "Inglés (Frases)": [
+                { q: "Cómo se traduce la frase 'Me gusta aprender'?", a: "I like to learn", options: ["I like to learn", "I want to sleep", "I like to play", "I love reading"] },
+                { q: "Cuál es el significado de 'Good morning'?", a: "Buenos días", options: ["Buenos días", "Buenas noches", "Hola amigo", "Adiós"] },
+                { q: "Cómo traducirías '¿Cómo estás?' al inglés?", a: "How are you?", options: ["How are you?", "What is your name?", "Where are you from?", "Who are you?"] },
+                { q: "La frase 'You are welcome' se traduce como:", a: "De nada", options: ["De nada", "Gracias", "Por favor", "Hola"] }
+            ],
+            "Literatura General": [
+                { q: "Quién escribió la famosa obra 'Don Quijote de la Mancha'?", a: "Miguel de Cervantes", options: ["Miguel de Cervantes", "Gabriel García Márquez", "William Shakespeare", "Julio Verne"] },
+                { q: "Cuál es el libro más famoso de Gabriel García Márquez?", a: "Cien años de soledad", options: ["Cien años de soledad", "El amor en los tiempos del cólera", "Crónica de una muerte anunciada", "La hojarasca"] },
+                { q: "Qué tipo de género literario expresa principalmente sentimientos y emociones?", a: "Género Lírico", options: ["Género Lírico", "Género Narrativo", "Género Dramático", "Género Didáctico"] }
+            ],
+            "Literatura Básica": [
+                { q: "Quién es el personaje principal de la obra infantil 'Caperucita Roja'?", a: "La niña de la capa roja", options: ["La niña de la capa roja", "El lobo feroz", "La abuelita", "El cazador"] },
+                { q: "Qué fábula nos enseña que la constancia vence a la rapidez?", a: "La liebre y la tortuga", options: ["La liebre y la tortuga", "El león y el ratón", "La cigarra y la hormiga", "El pastor mentiroso"] },
+                { q: "Qué es una rima en un poema?", a: "Semejanza de sonidos al final de los versos", options: ["Semejanza de sonidos al final de los versos", "El número de sílabas", "El tamaño del verso", "La portada del libro"] }
+            ],
+            "Expresiones Algebraicas": [
+                { q: "Simplifica la siguiente expresión: 2x + 3x - x.", a: "4x", options: ["4x", "5x", "6x", "3x"] },
+                { q: "Si x es igual a 3, ¿cuánto vale la expresión: 2x + 5?", a: "11", options: ["11", "8", "10", "6"] },
+                { q: "Cuál es el resultado de multiplicar x por x?", a: "x al cuadrado", options: ["x al cuadrado", "2x", "x", "x más x"] },
+                { q: "Simplifica el resultado de: 10a - 4a + 2a.", a: "8a", options: ["8a", "6a", "12a", "4a"] }
+            ],
+            "Ejercicios de Lógica": [
+                { q: "Si un tren eléctrico va de norte a sur, ¿hacia dónde va el humo?", a: "No echa humo", options: ["No echa humo", "Hacia el sur", "Hacia el norte", "Hacia el oeste"] },
+                { q: "Tengo 3 manzanas. Si me quitas 2, ¿cuántas manzanas tienes tú?", a: "2", options: ["2", "3", "1", "0"] },
+                { q: "Qué pesa más, un kilo de hierro o un kilo de plumas?", a: "Pesan lo mismo", options: ["Pesan lo mismo", "El kilo de hierro", "El kilo de plumas", "Ninguno"] },
+                { q: "El padre de Juan tiene 4 hijos: Pepe, Paco, Pipo y... ¿Quién es el cuarto?", a: "Juan", options: ["Juan", "Pupo", "Papo", "Pepo"] }
+            ],
+            "History de Ecuador": [
+                { q: "En qué año se proclamó el Primer Grito de la Independencia de Ecuador?", a: "1809", options: ["1809", "1822", "1830", "1534"] },
+                { q: "Quién fue el primer presidente de la República del Ecuador?", a: "Juan José Flores", options: ["Juan José Flores", "Gabriel García Moreno", "Eloy Alfaro", "Vicente Rocafuerte"] },
+                { q: "En qué lugar se libró la Batalla de Pichincha el 24 de mayo de 1822?", a: "En las faldas del volcán Pichincha", options: ["En las faldas del volcán Pichincha", "En el centro de Guayaquil", "En las playas de Salinas", "En la plaza grande"] }
+            ],
+            "Historia del Mundo": [
+                { q: "En qué continente se originó la antigua civilización egipcia?", a: "África", options: ["África", "Asia", "Europa", "América"] },
+                { q: "Qué hecho histórico marcó el inicio de la Edad Media?", a: "La caída del Imperio Romano de Occidente", options: ["La caída del Imperio Romano de Occidente", "El descubrimiento de América", "La Revolución Francesa", "La invención de la imprenta"] },
+                { q: "Quién llegó a América liderando la expedición española en el año 1492?", a: "Cristóbal Colón", options: ["Cristóbal Colón", "Francisco Pizarro", "Hernán Cortés", "Sebastián de Benalcázar"] }
+            ]
+        };
+
+        // Estado global del Juego
+        let state = {
+            userCoins: 100,
+            activeScreen: 'screen-menu',
+            selectedThemes: ["Inglés (Vocabulario)", "Inglés (Frases)", "Literatura General", "Literatura Básica", "Expresiones Algebraicas", "Ejercicios de Lógica", "Historia de Ecuador", "Historia del Mundo"],
+            optionsCount: 4,
+            questionsCount: 15,
+            themesPage: 1,
+            
+            currentQuiz: {
+                questions: [],
+                currentIndex: 0,
+                correctCount: 0,
+                streak: 0,
+                startTime: 0,
+                timerInterval: null,
+                activeQuestion: null
+            },
+            
+            // Estadísticas acumuladas
+            stats: {
+                "TOTAL": { total: 107, correct: 55 },
+                "Inglés (Vocabulario)": { total: 43, correct: 30 },
+                "Inglés (Frases)": { total: 1, correct: 1 },
+                "Literatura General": { total: 0, correct: 0 },
+                "Literatura Básica": { total: 14, correct: 7 },
+                "Expresiones Algebraicas": { total: 1, correct: 0 },
+                "Ejercicios de Lógica": { total: 5, correct: 2 },
+                "Historia de Ecuador": { total: 0, correct: 0 },
+                "Historia del Mundo": { total: 0, correct: 0 }
+            }
+        };
+
+        window.onload = function() {
+            renderThemes();
+            renderStats();
+            updateUI();
+        };
+
+        // Navegación entre pantallas
+        function showScreen(screenId) {
+            document.getElementById('screen-menu').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-themes').classList.add('hidden');
+            document.getElementById('screen-options').classList.add('hidden');
+            document.getElementById('screen-stats').classList.add('hidden');
+            document.getElementById('screen-store').classList.add('hidden');
+
+            document.getElementById(screenId).classList.remove('hidden');
+            state.activeScreen = screenId;
+
+            if (screenId === 'screen-stats') {
+                renderStats();
+            }
+            if (screenId === 'screen-store') {
+                document.getElementById('store-coins-display').innerText = state.userCoins;
+            }
+        }
+
+        function updateUI() {
+            document.getElementById('menu-coins').innerText = `🪙 ${state.userCoins}`;
+        }
+
+        // ==============================================
+        // GESTIÓN DE LA SELECCIÓN DE TEMAS (1/3 Páginas)
+        // ==============================================
+        const ALL_THEME_KEYS = Object.keys(ECUADOR_DATABASE); // 8 temas académicos
+
+        function renderThemes() {
+            const container = document.getElementById('themes-list-container');
+            container.innerHTML = '';
+            
+            const itemsPerPage = 3;
+            const startIdx = (state.themesPage - 1) * itemsPerPage;
+            const endIdx = Math.min(startIdx + itemsPerPage, ALL_THEME_KEYS.length);
+
+            for (let i = startIdx; i < endIdx; i++) {
+                const themeName = ALL_THEME_KEYS[i];
+                const isChecked = state.selectedThemes.includes(themeName);
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex justify-between items-center bg-quiz-yellow text-white p-3.5 rounded-xl border-2 border-white quiz-shadow font-bold text-base mb-1.5";
+                
+                // Div interactivo para el checkbox
+                itemDiv.innerHTML = `
+                    <span>${themeName}</span>
+                    <div onclick="toggleTheme('${themeName}')" class="w-7 h-7 border-2 border-white rounded-md flex items-center justify-center cursor-pointer transition-all">
+                        <svg class="w-4 h-4 text-white ${isChecked ? 'block' : 'hidden'}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            }
+
+            document.getElementById('themes-page-indicator').innerText = `${state.themesPage}/3`;
+        }
+
+        function toggleTheme(themeName) {
+            const idx = state.selectedThemes.indexOf(themeName);
+            if (idx > -1) {
+                state.selectedThemes.splice(idx, 1);
+            } else {
+                state.selectedThemes.push(themeName);
+            }
+            renderThemes(); // Redibujar para mostrar la tilde al instante
+        }
+
+        // Elegir todos los temas
+        function toggleAllThemes(select) {
+            if (select) {
+                state.selectedThemes = [...ALL_THEME_KEYS];
+            } else {
+                state.selectedThemes = [];
+            }
+            renderThemes();
+        }
+
+        // Navegación de páginas
+        function changeThemesPage(dir) {
+            state.themesPage += dir;
+            if (state.themesPage < 1) state.themesPage = 3;
+            if (state.themesPage > 3) state.themesPage = 1;
+            renderThemes();
+        }
+
+        // ==============================================
+        // CONFIGURACIÓN DE OPCIONES DE JUEGO
+        // ==============================================
+        function toggleLanguage() {
+            const btn = document.getElementById('btn-lang');
+            if (btn.innerText === 'ES') {
+                btn.innerText = 'EN';
+                showFloatingFeedback("Language changed to English!");
+            } else {
+                btn.innerText = 'ES';
+            }
+        }
+
+        function setOptionsCount(count) {
+            state.optionsCount = count;
+            [2, 4, 6, 8].forEach(c => {
+                const btn = document.getElementById(`opt-btn-${c}`);
+                if (c === count) {
+                    btn.classList.remove('bg-white', 'text-quiz-yellow');
+                    btn.classList.add('bg-quiz-yellow', 'text-white');
+                } else {
+                    btn.classList.remove('bg-quiz-yellow', 'text-white');
+                    btn.classList.add('bg-white', 'text-quiz-yellow');
+                }
+            });
+        }
+
+        function updateQuestionsRange(val) {
+            state.questionsCount = parseInt(val);
+            document.getElementById('questions-range-value').innerText = val;
+        }
+
+        function showFloatingFeedback(message) {
+            const toast = document.createElement('div');
+            toast.className = "absolute bottom-10 left-1/2 -translate-x-1/2 bg-yellow-950/90 text-white font-bold py-2 px-4 rounded-xl text-xs z-50 transition-opacity duration-300 pointer-events-none shadow-lg text-center";
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 1500);
+        }
+
+        // ==============================================
+        // LÓGICA DEL QUIZ (INICIAR PARTIDA)
+        // ==============================================
+        function startQuiz() {
+            if (state.selectedThemes.length === 0) {
+                showFloatingFeedback("¡Elige al menos un tema en TEMAS!");
+                return;
+            }
+
+            let pool = [];
+            state.selectedThemes.forEach(theme => {
+                const questions = ECUADOR_DATABASE[theme] || [];
+                questions.forEach(q => {
+                    pool.push({
+                        ...q,
+                        category: theme
+                    });
+                });
+            });
+
+            if (pool.length === 0) {
+                showFloatingFeedback("No hay preguntas disponibles para estos temas.");
+                return;
+            }
+
+            pool.sort(() => Math.random() - 0.5);
+
+            const finalQuestionsCount = Math.min(state.questionsCount, pool.length);
+            state.currentQuiz.questions = pool.slice(0, finalQuestionsCount);
+            state.currentQuiz.currentIndex = 0;
+            state.currentQuiz.correctCount = 0;
+            state.currentQuiz.streak = 0;
+            state.currentQuiz.startTime = Date.now();
+
+            showScreen('screen-quiz');
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            if (state.currentQuiz.timerInterval) {
+                clearInterval(state.currentQuiz.timerInterval);
+            }
+            const timerEl = document.getElementById('quiz-timer');
+            state.currentQuiz.timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - state.currentQuiz.startTime) / 1000);
+                const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+                const seconds = String(elapsedSeconds % 60).padStart(2, '0');
+                timerEl.innerText = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        function use5050() {
+            if (state.userCoins < 25) {
+                showFloatingFeedback("¡No tienes suficientes monedas! Cuesta 25 🪙");
+                return;
+            }
+
+            state.userCoins -= 25;
+            updateUI();
+
+            const quiz = state.currentQuiz;
+            const correctAnswer = quiz.activeQuestion.a;
+            const buttons = Array.from(document.querySelectorAll('#quiz-options-container button'));
+
+            const incorrectButtons = buttons.filter(b => b.innerText !== correctAnswer);
+            
+            const toRemove = Math.floor(incorrectButtons.length / 2);
+            for (let i = 0; i < toRemove; i++) {
+                incorrectButtons[i].style.opacity = '0.3';
+                incorrectButtons[i].disabled = true;
+                incorrectButtons[i].removeAttribute('onclick');
+            }
+
+            document.getElementById('btn-5050').style.display = 'none';
+            showFloatingFeedback("¡Calculadora 50:50 usada! -25 🪙");
+        }
+
+        function loadQuestion() {
+            const quiz = state.currentQuiz;
+            const qData = quiz.questions[quiz.currentIndex];
+            quiz.activeQuestion = qData;
+
+            // Actualizar textos de categorías
+            document.getElementById('quiz-category-label').innerText = qData.category;
+            
+            // Texto de la pregunta limpio
+            const targetElement = document.getElementById('quiz-main-target');
+            targetElement.innerText = qData.q;
+
+            // Ajuste fluido de tamaño de la letra
+            if (qData.q.length > 80) {
+                targetElement.className = "text-xs md:text-sm font-semibold text-center leading-relaxed px-1.5 break-words max-w-full font-sans";
+            } else if (qData.q.length > 50) {
+                targetElement.className = "text-sm md:text-base font-bold text-center leading-relaxed px-2 break-words max-w-full font-sans";
+            } else {
+                targetElement.className = "text-base md:text-lg font-black text-center leading-relaxed px-2 break-words max-w-full font-sans";
+            }
+
+            // Actualizar barra de progreso y contador
+            const progPercent = (quiz.currentIndex / quiz.questions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progPercent}%`;
+            document.getElementById('quiz-question-counter').innerText = `${quiz.currentIndex + 1}/${quiz.questions.length}`;
+            document.getElementById('streak-counter').innerText = quiz.streak;
+
+            // Preparar opciones de respuestas
+            let rawOptions = [...qData.options];
+            const correctAnswer = qData.a;
+
+            if (!rawOptions.includes(correctAnswer)) {
+                rawOptions[0] = correctAnswer;
+            }
+
+            rawOptions.sort(() => Math.random() - 0.5);
+
+            let displayedOptions = [];
+            displayedOptions.push(correctAnswer);
+
+            const targetCount = Math.min(state.optionsCount, rawOptions.length);
+            for (let opt of rawOptions) {
+                if (displayedOptions.length >= targetCount) break;
+                if (opt !== correctAnswer) {
+                    displayedOptions.push(opt);
+                }
+            }
+
+            displayedOptions.sort(() => Math.random() - 0.5);
+
+            const optContainer = document.getElementById('quiz-options-container');
+            optContainer.innerHTML = '';
+
+            // Adaptar cuadrícula de botones para optimizar el espacio móvil
+            if (targetCount <= 2) {
+                optContainer.className = "grid grid-cols-1 gap-2.5 my-2";
+            } else if (targetCount <= 4) {
+                optContainer.className = "grid grid-cols-2 gap-2.5 my-2";
+            } else {
+                optContainer.className = "grid grid-cols-2 gap-1.5 my-1.5";
+            }
+
+            displayedOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-btn py-2.5 md:py-3 px-2 text-xs md:text-sm break-words flex items-center justify-center transition-all quiz-shadow border-2 border-white leading-tight";
+                btn.innerText = opt;
+                btn.onclick = () => submitAnswer(opt, btn);
+                optContainer.appendChild(btn);
+            });
+
+            const btn50 = document.getElementById('btn-5050');
+            if (targetCount > 2) {
+                btn50.style.display = 'flex';
+            } else {
+                btn50.style.display = 'none';
+            }
+        }
+
+        function submitAnswer(selected, buttonElement) {
+            const quiz = state.currentQuiz;
+            const qData = quiz.questions[quiz.currentIndex];
+            const isCorrect = (selected === qData.a);
+
+            const buttons = document.querySelectorAll('#quiz-options-container button');
+            buttons.forEach(b => b.removeAttribute('onclick'));
+
+            if (!state.stats[qData.category]) {
+                state.stats[qData.category] = { total: 0, correct: 0 };
+            }
+            state.stats[qData.category].total += 1;
+            state.stats["TOTAL"].total += 1;
+
+            if (isCorrect) {
+                quiz.correctCount += 1;
+                quiz.streak += 1;
+                state.stats[qData.category].correct += 1;
+                state.stats["TOTAL"].correct += 1;
+
+                buttonElement.classList.remove('bg-quiz-yellow');
+                buttonElement.classList.add('bg-green-500', 'scale-105');
+                
+                const coinsEarned = 5 + Math.floor(quiz.streak / 3) * 2;
+                state.userCoins += coinsEarned;
+                updateUI();
+
+                showFeedbackModal(true, `¡Respuesta correcta! Racha: ${quiz.streak}\n+${coinsEarned} 🪙 añadidas.`);
+            } else {
+                quiz.streak = 0;
+                buttonElement.classList.remove('bg-quiz-yellow');
+                buttonElement.classList.add('bg-red-500');
+
+                buttons.forEach(b => {
+                    if (b.innerText === qData.a) {
+                        b.classList.remove('bg-quiz-yellow');
+                        b.classList.add('bg-green-500', 'scale-102');
+                    }
+                });
+
+                showFeedbackModal(false, `Oops. La respuesta correcta es:\n"${qData.a}"`);
+            }
+        }
+
+        // Tienda de potenciadores
+        function buyPowerUp(type, cost) {
+            if (state.userCoins < cost) {
+                showFloatingFeedback("¡Créditos insuficientes!");
+                return;
+            }
+            state.userCoins -= cost;
+            document.getElementById('store-coins-display').innerText = state.userCoins;
+            updateUI();
+            showFloatingFeedback("¡Ayuda comprada con éxito!");
+        }
+
+        // Modal de retroalimentación
+        function showFeedbackModal(isCorrect, message) {
+            const modal = document.getElementById('feedback-modal');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const msg = document.getElementById('feedback-message');
+
+            if (isCorrect) {
+                icon.innerText = "🎓";
+                title.innerText = "¡Correcto!";
+                title.className = "text-xl font-black text-green-600 mb-1";
+            } else {
+                icon.innerText = "✏️";
+                title.innerText = "¡Incorrecto!";
+                title.className = "text-xl font-black text-red-500 mb-1";
+            }
+
+            msg.innerText = message;
+            modal.classList.remove('hidden');
+        }
+
+        function closeFeedbackAndContinue() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+            const quiz = state.currentQuiz;
+            quiz.currentIndex += 1;
+
+            if (quiz.currentIndex < quiz.questions.length) {
+                loadQuestion();
+            } else {
+                endQuiz();
+            }
+        }
+
+        function endQuiz() {
+            clearInterval(state.currentQuiz.timerInterval);
+            
+            const quiz = state.currentQuiz;
+            const total = quiz.questions.length;
+            const correct = quiz.correctCount;
+            const incorrect = total - correct;
+            const percent = ((correct / total) * 100).toFixed(2);
+
+            const bonusCoins = Math.floor(correct * 3.5);
+            state.userCoins += bonusCoins;
+            updateUI();
+
+            document.getElementById('end-total-q').innerText = total;
+            document.getElementById('end-correct-q').innerText = correct;
+            document.getElementById('end-incorrect-q').innerText = incorrect;
+            document.getElementById('end-percentage-q').innerText = `${percent} %`;
+            document.getElementById('end-coins-reward').innerText = `+${bonusCoins} 🪙`;
+
+            document.getElementById('quiz-end-modal').classList.remove('hidden');
+        }
+
+        function finishQuizSession() {
+            document.getElementById('quiz-end-modal').classList.add('hidden');
+            showScreen('screen-menu');
+        }
+
+        function quitQuiz() {
+            clearInterval(state.currentQuiz.timerInterval);
+            showScreen('screen-menu');
+        }
+
+        // RENDERIZADO DE LA PANTALLA DE ESTADÍSTICAS
+        function renderStats() {
+            const container = document.getElementById('stats-list-container');
+            container.innerHTML = '';
+
+            Object.keys(state.stats).forEach(cat => {
+                const stat = state.stats[cat];
+                const pct = stat.total > 0 ? ((stat.correct / stat.total) * 100).toFixed(2) : "0";
+                
+                const card = document.createElement('div');
+                card.className = "bg-quiz-yellow text-white rounded-xl p-3 border-2 border-white quiz-shadow transition-all hover:scale-[1.01]";
+                
+                card.innerHTML = `
+                    <h3 class="text-base font-bold tracking-wide">${cat}</h3>
+                    <div class="mt-0.5 text-xs font-semibold opacity-95">
+                        <p>Cantidad de preguntas: ${stat.total}</p>
+                        <p>Correctas: ${stat.correct} (${pct}%)</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
